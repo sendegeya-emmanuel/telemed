@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Medicines &amp; Pharmacies | TeleMed Burundi</title>
+  <meta name="description"
+    content="Search sample pharmacy stock for emergency medicines around Bujumbura, compare BIF prices, upload a prescription, or register your pharmacy.">
+  <meta name="author" content="Emmanuel Sendegeya">
+  <link rel="icon" href="images/telemed-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="medicines">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/telemed-logo.webp" alt="TeleMed Burundi Logo" width="52" height="52">
+        <span>
+          <strong>TeleMed Burundi</strong>
+          <small>Emergency Medicine Finder</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="medicines.html" aria-current="page">Medicines</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="health.html">Health tips</a>
+        <a class="nav-emergency" href="contact.html">Urgent inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="alert-bar">
+    <p class="wrap">Badges show sample stock for this project. Ask the pharmacist before you buy or give a medicine.</p>
+  </div>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Medicines &amp; Pharmacies</p>
+      <h1>Find an emergency medicine</h1>
+      <p>Check nearby Bujumbura pharmacies, compare prices in BIF, scan your prescription (ordonnance), or register a
+        partner pharmacy.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-green" id="toggle-pharmacy-reg">Register Your Pharmacy</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="wrap">
+      <!-- Pharmacist Registration Panel (Hidden until clicked) -->
+      <section class="card rx-panel" id="pharmacy-reg-panel" hidden>
+        <h2>Pharmacist Stock Registration</h2>
+        <p>Licensed pharmacies in Bujumbura can add available emergency medicines directly to the live directory.</p>
+        <form id="pharmacy-reg-form" class="toolbar">
+          <label>
+            Pharmacy Name
+            <input type="text" id="reg-pharm-name" required placeholder="e.g., Pharmacie Espoir">
+          </label>
+          <label>
+            Quartier (Area)
+            <select id="reg-pharm-area" required>
+              <option value="Rohero">Rohero</option>
+              <option value="Kinindo">Kinindo</option>
+              <option value="Nyakabiga">Nyakabiga</option>
+              <option value="Ngagara">Ngagara</option>
+              <option value="Kamenge">Kamenge</option>
+              <option value="Bwiza">Bwiza</option>
+            </select>
+          </label>
+          <label>
+            Landmark Direction
+            <input type="text" id="reg-pharm-landmark" required placeholder="e.g., Opposite Bata downtown">
+          </label>
+          <label>
+            Medicine Name &amp; Strength
+            <input type="text" id="reg-med-name" required placeholder="e.g., Artemether-Lumefantrine 20/120mg">
+          </label>
+          <label>
+            Category
+            <select id="reg-med-category">
+              <option value="Antimalarial">Antimalarial</option>
+              <option value="Pain relief">Pain relief</option>
+              <option value="Child health">Child health</option>
+              <option value="Antibiotic">Antibiotic</option>
+              <option value="Emergency supply">Emergency supply</option>
+              <option value="Chronic care">Chronic care</option>
+            </select>
+          </label>
+          <label>
+            Price (BIF)
+            <input type="number" id="reg-med-price" required placeholder="e.g., 12000">
+          </label>
+          <button type="submit" class="btn btn-primary">Publish to Directory</button>
+        </form>
+        <p class="result-count" id="pharmacy-reg-msg"></p>
+      </section>
+
+      <!-- Prescription (Ordonnance) Photo Capture & Price Comparison -->
+      <section class="card rx-panel">
+        <h2>Scan or Upload Prescription (Ordonnance)</h2>
+        <p>Take a photo of your doctor's prescription to match the nearest Bujumbura pharmacy with the best price in
+          BIF.</p>
+        <div class="toolbar">
+          <label>
+            Capture or Choose Prescription Photo
+            <input type="file" id="rx-upload" accept="image/*" capture="environment">
+          </label>
+        </div>
+        <div id="rx-preview-box" class="rx-preview" hidden>
+          <img id="rx-preview-img" src="images/telemed-logo.webp" alt="Uploaded prescription preview" width="240"
+            height="160">
+          <div id="rx-match-result"></div>
+        </div>
+      </section>
+
+      <!-- Standard Filter & Search Toolbar -->
+      <form id="filter-form" class="toolbar" role="search">
+        <label>
+          Search
+          <input id="q" type="search" name="q" placeholder="Antimalarial, inhaler, ORS, Kamenge">
+        </label>
+        <label>
+          Area
+          <select id="area" name="area" data-areas></select>
+        </label>
+        <button class="btn btn-primary" type="submit">Update</button>
+      </form>
+
+      <div class="chips" role="group" aria-label="Medicine type">
+        <button class="chip is-active" type="button" data-category="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-category="Antimalarial" aria-pressed="false">Antimalarial</button>
+        <button class="chip" type="button" data-category="Pain relief" aria-pressed="false">Pain relief</button>
+        <button class="chip" type="button" data-category="Child health" aria-pressed="false">Child health</button>
+        <button class="chip" type="button" data-category="Antibiotic" aria-pressed="false">Antibiotic</button>
+        <button class="chip" type="button" data-category="Emergency supply" aria-pressed="false">Emergency</button>
+        <button class="chip" type="button" data-category="Chronic care" aria-pressed="false">Chronic care</button>
+      </div>
+
+      <p class="result-count" id="result-count"></p>
+      <div class="card-grid cols-2" id="medicine-list"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>TeleMed Burundi</strong>
+        <p>Emergency Medicine Finder and Hospital System.</p>
+      </div>
+      <div>
+        <strong>Also look at</strong>
+        <ul>
+          <li><a href="hospitals.html">Hospitals by landmark</a></li>
+          <li><a href="contact.html">Ask about stock</a></li>
+          <li><a href="siteplan.html">Website plan</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Desk</strong>
+        <p>Bujumbura, Burundi</p>
+      </div>
+    </div>
+    <p class="wrap legal">&copy; <span data-year></span> Emmanuel Sendegeya. Sample directory, not live stock.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

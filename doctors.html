@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors &amp; Appointments | TeleMed Burundi</title>
+  <meta name="description"
+    content="Connect with sample doctors in Bujumbura, check available hours, chat, call, book an appointment (Rendez-vous), or register as a clinician.">
+  <meta name="author" content="Emmanuel Sendegeya">
+  <link rel="icon" href="images/telemed-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="doctors">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/telemed-logo.webp" alt="TeleMed Burundi Logo" width="52" height="52">
+        <span>
+          <strong>TeleMed Burundi</strong>
+          <small>Emergency Medicine Finder</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="doctors.html" aria-current="page">Doctors</a>
+        <a href="health.html">Health tips</a>
+        <a class="nav-emergency" href="contact.html">Urgent inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Doctors &amp; Appointments</p>
+      <h1>Connect with a doctor</h1>
+      <p>Check available consultation hours, chat online, call directly, book an appointment (Rendez-vous), or register
+        as a partner physician.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-green" id="toggle-doctor-reg">Doctor Registration (Inscription)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="wrap">
+      <!-- Doctor Registration Panel (Hidden until clicked) -->
+      <section class="card rx-panel" id="doctor-reg-panel" hidden>
+        <h2>Doctor Registration (Inscription Médecin)</h2>
+        <p>Licensed doctors in Burundi can list their specialty, clinic landmark, and available hours for patient
+          consultations.</p>
+        <form id="doctor-reg-form" class="toolbar">
+          <label>
+            Doctor Full Name
+            <input type="text" id="reg-doc-name" required placeholder="e.g., Dr. Aline Niyonzima">
+          </label>
+          <label>
+            Specialty
+            <input type="text" id="reg-doc-specialty" required placeholder="e.g., Pediatrics / General Medicine">
+          </label>
+          <label>
+            Quartier (Area)
+            <select id="reg-doc-area">
+              <option value="Rohero">Rohero</option>
+              <option value="Kinindo">Kinindo</option>
+              <option value="Nyakabiga">Nyakabiga</option>
+              <option value="Ngagara">Ngagara</option>
+              <option value="Kamenge">Kamenge</option>
+            </select>
+          </label>
+          <label>
+            Hospital / Landmark
+            <input type="text" id="reg-doc-landmark" required placeholder="e.g., Near CHUK Kamenge">
+          </label>
+          <label>
+            Available Hours
+            <input type="text" id="reg-doc-hours" required placeholder="e.g., Mon-Sat: 08:30 - 16:30">
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" id="reg-doc-phone" required placeholder="+257 79 000 000">
+          </label>
+          <button type="submit" class="btn btn-primary">Register Doctor Profile</button>
+        </form>
+        <p class="result-count" id="doctor-reg-msg"></p>
+      </section>
+
+      <!-- Quick Chat Panel (Opens when user clicks "Chat with Doctor") -->
+      <section class="card rx-panel" id="doctor-chat-panel" hidden>
+        <h2 id="chat-doc-title">Live Chat with Doctor</h2>
+        <p id="chat-doc-status" class="fine"></p>
+        <div id="chat-history" class="chat-box"></div>
+        <form id="doctor-chat-form" class="toolbar">
+          <label>
+            Your Message
+            <input type="text" id="chat-input" required placeholder="Type your symptoms or question here...">
+          </label>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <button type="button" class="btn btn-light" id="close-chat">Close Chat</button>
+        </form>
+      </section>
+
+      <!-- Doctors Directory + Rendez-vous Booking Form -->
+      <div class="contact-grid">
+        <div class="card-grid" id="doctor-list"></div>
+
+        <form class="form-card" id="consult-form" novalidate>
+          <h2>Book Appointment (Rendez-vous)</h2>
+          <p class="fine">Select a doctor, choose an available date and time slot, and confirm your consultation
+            request.</p>
+          <label>
+            Your name
+            <input name="name" type="text" autocomplete="name" required placeholder="Full Name">
+          </label>
+          <label>
+            Phone
+            <input name="phone" type="tel" autocomplete="tel" required placeholder="+257 ...">
+          </label>
+          <label>
+            Doctor
+            <select id="clinician" name="clinician"></select>
+          </label>
+          <label>
+            Preferred Date
+            <input id="appt-date" name="date" type="date" required>
+          </label>
+          <label>
+            Available Time Slot
+            <select id="appt-time" name="time">
+              <option value="09:00 AM">09:00 AM (Morning Slot)</option>
+              <option value="11:30 AM">11:30 AM (Late Morning)</option>
+              <option value="02:30 PM">02:30 PM (Afternoon Slot)</option>
+              <option value="04:30 PM">04:30 PM (Evening Slot)</option>
+            </select>
+          </label>
+          <label>
+            Reason / Symptoms
+            <textarea name="message" rows="4" required
+              placeholder="Example: Fever and headache checkup, or follow-up consultation."></textarea>
+          </label>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Confirm Rendez-vous</button>
+          <p class="form-success" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year></span> Emmanuel Sendegeya · TeleMed Burundi · Bujumbura</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

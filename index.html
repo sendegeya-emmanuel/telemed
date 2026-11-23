@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeleMed Burundi — Emergency Medicine Finder &amp; Hospital System</title>
+  <meta name="description"
+    content="TeleMed Burundi connects patients with doctors and helps families in Bujumbura quickly find emergency medicines and nearby hospitals using landmarks.">
+  <meta name="author" content="Emmanuel Sendegeya">
+  <link rel="icon" href="images/telemed-logo.webp">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link
+    href="https://googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/telemed-logo.webp" alt="TeleMed Burundi Logo" width="52" height="52">
+        <span>
+          <strong>TeleMed Burundi</strong>
+          <small>Emergency Medicine Finder &amp; Hospital System</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="health.html">Health tips</a>
+        <a class="nav-emergency" href="contact.html">Urgent inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="alert-bar">
+    <p class="wrap">Life-threatening emergency: go to the nearest hospital. This demonstration does not dispatch an
+      ambulance.</p>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Bujumbura · Burundi</p>
+          <h1>Welcome to TeleMed Burundi</h1>
+          <p class="hero-lead">
+            TeleMed Burundi is a platform that connects patients with doctors and helps them quickly find emergency
+            medicines and nearby hospitals using landmarks you already know.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-emergency" href="#finder">Find emergency care</a>
+            <a class="btn btn-light" href="hospitals.html">Nearby hospitals</a>
+            <a class="btn btn-light" href="contact.html">Partner registration</a>
+          </div>
+        </div>
+
+        <form class="finder" id="finder" action="medicines.html" method="get">
+          <label>
+            Medicine, pharmacy, or landmark
+            <input type="search" name="q" placeholder="malaria, Rohero, parish, pain relief" autocomplete="off">
+          </label>
+          <label>
+            Area
+            <select name="area" data-areas></select>
+          </label>
+          <button class="btn btn-emergency" type="submit">Search the directory</button>
+          <p class="finder-note">Stock, duty hours, and clinician names on this site are sample data for the project.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="home-results" hidden>
+      <div class="wrap" id="home-results-body"></div>
+    </section>
+
+    <section class="section section-pt-sm">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three ways the site helps</h2>
+          <p>Built mobile-first for families in Bujumbura and other communes who need a clear next step.</p>
+        </div>
+        <div class="card-grid cols-3">
+          <a class="pillar card red" href="medicines.html">
+            <strong>Emergency medicines</strong>
+            <span>Antimalarials, pain relief, rehydration salts, and other urgent items, with an in-stock or
+              out-of-stock badge.</span>
+            <em>Open the medicine list</em>
+          </a>
+          <a class="pillar card green" href="hospitals.html">
+            <strong>Nearby hospitals</strong>
+            <span>Public hospitals and community clinics, each with walking directions from a market, school, bridge, or
+              parish.</span>
+            <em>Open the hospital list</em>
+          </a>
+          <a class="pillar card" href="doctors.html">
+            <strong>Doctor consultation</strong>
+            <span>Sample clinicians by quartier, plus chat, direct call, and appointment booking (Rendez-vous).</span>
+            <em>Connect with a doctor</em>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-pt-0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How a search works</h2>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <b>1</b>
+            <p><strong>Name the need.</strong> Type the medicine or the problem, such as malaria or an inhaler.</p>
+          </article>
+          <article class="step">
+            <b>2</b>
+            <p><strong>Pick the quartier.</strong> Rohero, Kinindo, Nyakabiga, Kamenge, and other Bujumbura areas are in
+              the list.</p>
+          </article>
+          <article class="step">
+            <b>3</b>
+            <p><strong>Follow the landmark.</strong> Each card tells you the market, school, or parish beside the door.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-pt-0">
+      <div class="wrap split">
+        <article class="split-note">
+          <img src="images/chuk-hospital.webp" alt="Centre Hospitalo-Universitaire de Kamenge CHUK in Bujumbura"
+            class="note-img" width="600" height="360" loading="lazy">
+          <h2>Landmark-based clinic locator</h2>
+          <p class="lede">Many homes in Bujumbura are easier to find from a known place than from a house number.
+            Hospital cards use that same pattern: start at a landmark, then walk a short sequence of turns.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="hospitals.html">Browse by quartier</a>
+          </div>
+        </article>
+
+        <article class="split-note split-note-green">
+          <img src="images/community-health.webp" alt="Community health consultation and patient guidance in Bujumbura"
+            class="note-img" width="600" height="360" loading="lazy">
+          <h2>Public health, in plain language</h2>
+          <p class="lede">Short notes on malaria, safe water, pregnancy warning signs, and when to skip the pharmacy and
+            go straight to a hospital.</p>
+          <div class="hero-actions">
+            <a class="btn btn-green" href="health.html">Read health tips</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>TeleMed Burundi</strong>
+        <p>Emergency Medicine Finder and Hospital System for local community clinics.</p>
+      </div>
+      <div>
+        <strong>Pages</strong>
+        <ul>
+          <li><a href="medicines.html">Medicines</a></li>
+          <li><a href="hospitals.html">Hospitals</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="health.html">Health tips</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Desk</strong>
+        <ul>
+          <li>Bujumbura, Burundi</li>
+          <li><a href="contact.html">Send an inquiry</a></li>
+          <li><a href="siteplan.html">Website plan</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="wrap legal">&copy; <span data-year></span> Emmanuel Sendegeya. Sample directory for learning. Not live
+      medical stock and not a substitute for emergency care.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

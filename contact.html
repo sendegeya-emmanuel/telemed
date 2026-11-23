@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urgent Inquiry &amp; Partner Desk | TeleMed Burundi</title>
+  <meta name="description"
+    content="Send an urgent inquiry to TeleMed Burundi about medicine availability, nearby hospitals, or partner clinic registration in Bujumbura.">
+  <meta name="author" content="Emmanuel Sendegeya">
+  <link rel="icon" href="images/telemed-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/telemed-logo.webp" alt="TeleMed Burundi Logo" width="52" height="52">
+        <span>
+          <strong>TeleMed Burundi</strong>
+          <small>Emergency Medicine Finder</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="hospitals.html">Hospitals</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="health.html">Health tips</a>
+        <a class="nav-emergency" href="contact.html" aria-current="page">Urgent inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact &amp; Partner Desk</p>
+      <h1>Ask about a medicine or a visit</h1>
+      <p>Use this form for a short note. If breathing is hard, there is heavy bleeding, or someone will not wake, go to
+        the hospital gate now.</p>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="wrap contact-grid">
+      <div>
+        <article class="split-note">
+          <h2>Where the desk sits in this project</h2>
+          <p class="lede">Bujumbura, Burundi. This desk connects patients, local pharmacies, and community clinics using
+            clear landmark directions.</p>
+        </article>
+        <ul class="plain-list list-mt">
+          <li class="stock-item">
+            <strong>Medicines &amp; Pharmacies</strong>
+            <p>Name the drug and the quartier, for example Kinindo or Nyakabiga, or <a href="medicines.html">register
+                your pharmacy stock</a>.</p>
+          </li>
+          <li class="stock-item">
+            <strong>Hospitals &amp; Doctors</strong>
+            <p>Say the landmark you can see, or <a href="doctors.html">book an appointment (Rendez-vous)</a> directly
+              with an available doctor.</p>
+          </li>
+          <li class="stock-item">
+            <strong>Website Plan</strong>
+            <p><a href="siteplan.html">Read the website planning document</a> that guides this platform.</p>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form-card" id="contact-form" novalidate>
+        <h2>Send an Urgent Inquiry</h2>
+        <label>
+          Name
+          <input name="name" type="text" autocomplete="name" required placeholder="Full Name">
+        </label>
+        <label>
+          Phone
+          <input name="phone" type="tel" autocomplete="tel" required placeholder="+257 ...">
+        </label>
+        <label>
+          Email (optional)
+          <input name="email" type="email" autocomplete="email" placeholder="you@email.com">
+        </label>
+        <label>
+          Inquiry Type
+          <select name="topic">
+            <option value="Urgent Medicine Search">Urgent Medicine Search</option>
+            <option value="Hospital / Clinic Direction">Hospital / Clinic Direction</option>
+            <option value="Pharmacist Partner Inquiry">Pharmacist Partner Inquiry</option>
+            <option value="Doctor Partner Inquiry">Doctor Partner Inquiry</option>
+          </select>
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="5" required
+            placeholder="Which medicine, which landmark, and how urgent is it?"></textarea>
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="btn btn-emergency" type="submit">Submit inquiry</button>
+        <p class="form-success" role="status" hidden></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span data-year></span> Emmanuel Sendegeya · TeleMed Burundi · Bujumbura, BI</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

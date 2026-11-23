@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospitals and Clinics | TeleMed Burundi</title>
+  <meta name="description"
+    content="Find nearby hospitals and community clinics in Bujumbura by illness treated, available doctors on duty, and landmark-based walking directions.">
+  <meta name="author" content="Emmanuel Sendegeya">
+  <link rel="icon" href="images/telemed-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="hospitals">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/telemed-logo.webp" alt="TeleMed Burundi Logo" width="52" height="52">
+        <span>
+          <strong>TeleMed Burundi</strong>
+          <small>Emergency Medicine Finder</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="hospitals.html" aria-current="page">Hospitals</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="health.html">Health tips</a>
+        <a class="nav-emergency" href="contact.html">Urgent inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="alert-bar">
+    <p class="wrap">Duty status is a sample flag. Call the facility or go in person if someone needs care now.</p>
+  </div>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Hospitals &amp; Clinics</p>
+      <h1>Nearby hospitals and clinics</h1>
+      <p>Filter by illness or specialty treated, check which doctors are currently available on duty, and follow clear
+        local landmarks to the gate.</p>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="wrap">
+      <form id="filter-form" class="toolbar" role="search">
+        <label>
+          Landmark, illness, or hospital
+          <input id="q" type="search" name="q" placeholder="CHUK, malaria, maternity, Kamenge">
+        </label>
+        <label>
+          Area
+          <select id="area" name="area" data-areas></select>
+        </label>
+        <label>
+          Illness / Department Treated
+          <select id="illness-filter" name="illness">
+            <option value="all">All Illnesses &amp; Specialties</option>
+            <option value="Malaria">Malaria &amp; Infectious Diseases</option>
+            <option value="Pediatrics">Pediatrics (Child Health)</option>
+            <option value="Maternity">Maternity &amp; Obstetrics</option>
+            <option value="Emergency Surgery">Emergency Surgery &amp; Trauma</option>
+            <option value="Cardiology">Cardiology &amp; Internal Medicine</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Update</button>
+      </form>
+
+      <div class="chips" aria-label="Quick areas">
+        <button class="chip is-active" type="button" data-area-chip="all">All areas</button>
+        <button class="chip" type="button" data-area-chip="Rohero">Rohero</button>
+        <button class="chip" type="button" data-area-chip="Kinindo">Kinindo</button>
+        <button class="chip" type="button" data-area-chip="Nyakabiga">Nyakabiga</button>
+        <button class="chip" type="button" data-area-chip="Kamenge">Kamenge</button>
+        <button class="chip" type="button" data-area-chip="Musaga">Musaga</button>
+      </div>
+
+      <p class="result-count" id="result-count"></p>
+      <div class="card-grid cols-2" id="hospital-list"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>TeleMed Burundi</strong>
+        <p>Landmark directions for Bujumbura clinics.</p>
+      </div>
+      <div>
+        <strong>Also look at</strong>
+        <ul>
+          <li><a href="medicines.html">Medicine stock</a></li>
+          <li><a href="doctors.html">Ask for a consultation</a></li>
+          <li><a href="siteplan.html">Website plan</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Desk</strong>
+        <p>Bujumbura, Burundi</p>
+      </div>
+    </div>
+    <p class="wrap legal">&copy; <span data-year></span> Emmanuel Sendegeya. Sample hours and duty flags.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
